@@ -56,18 +56,6 @@ Qui puoi aggiungere tutte le altre note che vuoi: contesto, riferimenti, esposiz
 Qui puoi aggiungere tutte le altre note che vuoi: contesto, riferimenti, esposizioni.`,
   },
   {
-    titolo: "Titolo opera due",
-    anno: 2023,
-    categorie: ["stampa fotografica", "foto"],
-    foto: [
-      "immagini/esempio/orizzontale.svg",
-      "immagini/esempio/verticale.svg",
-    ],
-    descrizione: `Stampa ai pigmenti su carta baritata.
-Formato: 40 × 60 cm
-Edizione di 5 esemplari + 2 prove d'autore.`,
-  },
-  {
     titolo: "Titolo opera tre",
     anno: 2023,
     categorie: ["progetto editoriale"],
@@ -90,7 +78,10 @@ Tiratura: 100 copie.`,
       "immagini/incrinatura/2.jpg",
       "immagini/incrinatura/3.jpg"
     ],
-    descrizione: `Installazione: barattolo con carota in alcool; barattolo con carota in resina cristallo, scatola in legno, taccuino di ricerca.`,
+    descrizione: `Barattolo con carota in alcool,
+    barattolo con carota in resina cristallo,
+    scatola in legno,
+    taccuino di ricerca.`,
   },
   {
     titolo: "Contatto",
@@ -101,16 +92,4 @@ Tiratura: 100 copie.`,
     descrizione: `Animazione su carta, tecnica mista
      4'30".`,
   },
-
-  /* Esempio di opera con video YouTube (non in elenco): togli i simboli di commento per usarla.
-  {
-    titolo: "Titolo video",
-    anno: 2024,
-    categorie: ["video"],
-    foto: ["immagini/titolo-video/copertina.jpg"],
-    video: "ID_DEL_VIDEO",
-    descrizione: `Durata: 4'30"
-Formato: HD, colore, audio stereo.`,
-  },
-  */
 ];
