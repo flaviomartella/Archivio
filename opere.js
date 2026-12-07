@@ -87,7 +87,10 @@ Tiratura: 100 copie.`,
     titolo: "Contatto",
     anno: 2024,
     categorie: ["video"],
-    foto: ["immagini/contatto/1.jpg"],
+    foto: [
+      "immagini/contatto/1.jpg",
+      "immagini/contatto/2.jpg",
+    ],
     video: "FLuGs726uXk",
     descrizione: `Animazione su carta, tecnica mista
      4'30".`,
