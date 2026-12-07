@@ -32,9 +32,8 @@ const OPERE = [
     anno: 2023,
     categorie: ["calcografia"],
     foto: [
-      "immagini/circuitochiuso/1.svg",
-      "immagini/circuitochiuso/2.svg",
-      "immagini/esempio/verticale.svg",
+      "immagini/circuitochiuso/1.jpg",
+      "immagini/circuitochiuso/2.jpg",
     ],
     descrizione: `Puntasecca su plexiglass.
 35 x 50 cm.
