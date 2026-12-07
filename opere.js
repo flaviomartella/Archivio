@@ -28,18 +28,17 @@ const CATEGORIE = [
 
 const OPERE = [
   {
-    titolo: "Titolo opera uno",
-    anno: 2024,
+   titolo: "Circuito Chiuso",
+    anno: 2023,
     categorie: ["calcografia"],
     foto: [
-      "immagini/esempio/verticale.svg",
-      "immagini/esempio/orizzontale.svg",
+      "immagini/circuitochiuso/1.svg",
+      "immagini/circuitochiuso/2.svg",
       "immagini/esempio/verticale.svg",
     ],
-    descrizione: `Acquaforte e acquatinta su lastra di zinco.
-Stampa su carta di cotone, 300 g.
-Lastra: 20 × 30 cm
-Edizione di 10 esemplari.
+    descrizione: `Puntasecca su plexiglass.
+35 x 50 cm.
+205 x 295 mm.
 
 Qui puoi aggiungere tutte le altre note che vuoi: contesto, riferimenti, esposizioni.`,
   },
