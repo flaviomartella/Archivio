@@ -1,0 +1,280 @@
+/* Colori e font: cambia questi valori per cambiare l'aspetto di tutto il sito */
+:root {
+  /* Versione bianco carta. Per il nero, sostituisci questi cinque colori con:
+     --carta: #0f0f0e; --inchiostro: #f3f1ea; --tenue: #8d8a82; --linea: #2b2a27; --segnaposto: #1a1917;
+     --contorno: rgba(243, 241, 234, 0.16);
+     (e metti "color-scheme: dark;" al posto di "light") */
+  --carta: #fbfaf7;
+  --inchiostro: #1d1c1a;
+  --tenue: #77746c;
+  --linea: #e3e0d8;
+  --segnaposto: #efede7;
+  --contorno: rgba(29, 28, 26, 0.16);
+  color-scheme: light;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+  --margine: clamp(1.25rem, 5vw, 4rem);
+  /* Distanza tra le opere nella griglia: aumenta o diminuisci questi valori */
+  --spazio-orizzontale: clamp(2.5rem, 6vw, 5rem);
+  --spazio-verticale: clamp(3.5rem, 8vw, 6rem);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+body:has(dialog[open]) { overflow: hidden; }
+
+a { color: inherit; text-underline-offset: 0.25em; }
+a:hover { color: var(--tenue); }
+
+:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 3px; }
+
+/* Testata */
+.testata { padding: clamp(2.5rem, 8vw, 5rem) var(--margine) 2.25rem; }
+
+.testata h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.sottotitolo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  color: var(--tenue);
+}
+
+.sottotitolo::before {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: var(--inchiostro);
+}
+
+/* Filtri */
+.filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  padding: 0 var(--margine) 2.25rem;
+}
+
+.filtri button {
+  font: inherit;
+  padding: 0.15rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--tenue);
+  cursor: pointer;
+}
+
+.filtri button:hover { color: var(--inchiostro); }
+
+.filtri button[aria-pressed="true"] {
+  color: var(--inchiostro);
+  border-bottom-color: var(--inchiostro);
+}
+
+/* Griglia: le foto mantengono le proporzioni originali, verticali o orizzontali */
+main { padding: 0 var(--margine) 3.5rem; }
+
+.griglia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-count: 3;
+  column-gap: var(--spazio-orizzontale);
+}
+
+@media (max-width: 900px) { .griglia { column-count: 2; } }
+@media (max-width: 560px) { .griglia { column-count: 1; } }
+
+.griglia li { break-inside: avoid; margin: 0 0 var(--spazio-verticale); }
+.griglia li[hidden] { display: none; }
+
+.opera {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opera img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--segnaposto);
+}
+
+.didascalia {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.anno { color: var(--tenue); }
+
+/* Titoli delle opere in corsivo (griglia e scheda) */
+.titolo,
+.scheda-testo h2 { font-style: italic; }
+
+.opera:hover .titolo { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* Al passaggio del mouse la foto si schiarisce appena (solo dove esiste il mouse) */
+@media (hover: hover) {
+  .opera:hover img { opacity: 0.82; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .opera img { transition: opacity 0.2s ease; }
+}
+
+.vuoto { color: var(--tenue); }
+
+/* Bio */
+.bio { padding: 0 var(--margine) 3.5rem; }
+.bio h2 { margin: 0 0 1rem; font-size: 1rem; font-weight: 400; color: var(--tenue); }
+.bio p { max-width: 60ch; margin: 0 0 1rem; }
+
+.scarica {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--inchiostro);
+  color: inherit;
+  text-decoration: none;
+}
+
+.scarica:hover { background: var(--inchiostro); color: var(--carta); }
+
+/* Contorno sottile attorno alle foto, così non si confondono con lo sfondo.
+   Per un'ombra morbida in più, sostituisci la riga con:
+   box-shadow: 0 0 0 1px var(--contorno), 0 8px 20px rgba(29, 28, 26, 0.12); */
+.opera img,
+.scheda-foto img,
+.zoom img {
+  box-shadow: 0 0 0 1px var(--contorno);
+}
+
+/* Piede */
+.piede {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin: 0 var(--margine);
+  padding: 1.75rem 0 2.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+/* Scheda dell'opera */
+.scheda {
+  width: min(1100px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid var(--linea);
+  background: var(--carta);
+  color: inherit;
+  overflow: auto;
+}
+
+.scheda::backdrop { background: rgba(29, 28, 26, 0.55); }
+
+.scheda-barra {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.9rem 1.25rem;
+  background: var(--carta);
+}
+
+.chiudi {
+  font: inherit;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--inchiostro);
+  color: inherit;
+  cursor: pointer;
+}
+
+.scheda-corpo { display: grid; gap: 2rem; padding: 0 1.25rem 2rem; }
+
+.scheda-testo h2 { margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 400; line-height: 1.3; }
+.scheda-meta { margin: 0 0 1.5rem; color: var(--tenue); white-space: pre-line; }
+.scheda-descrizione { margin: 0; max-width: 60ch; white-space: pre-line; }
+
+.scheda-foto { display: grid; gap: 1rem; align-content: start; }
+.scheda-foto img { display: block; width: 100%; height: auto; background: var(--segnaposto); }
+
+.foto-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+/* Foto a tutto schermo */
+.zoom {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--carta);
+  color: inherit;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.zoom[open] { display: grid; place-items: center; }
+
+.zoom img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 3rem);
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
+  object-fit: contain;
+}
+
+.chiudi-zoom { position: absolute; top: 1.1rem; right: 1.25rem; }
+
+.video { aspect-ratio: 16 / 9; width: 100%; background: var(--segnaposto); }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (min-width: 800px) {
+  .scheda-corpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 3rem;
+    padding: 0 2rem 2.5rem;
+  }
+  .scheda-testo { position: sticky; top: 3.5rem; align-self: start; }
+}
